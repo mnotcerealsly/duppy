@@ -244,6 +244,7 @@ document.addEventListener('keydown',e=>{
 });
 window.addEventListener('popstate',e=>applyRouteFromHistory(e.state));
 function initializeBoard(){
+  if('scrollRestoration' in history)history.scrollRestoration='manual';
   const route=readRoute();
   filter=route.cat;search=route.search;page=route.page;
   syncListControls();
