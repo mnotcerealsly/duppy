@@ -45,3 +45,31 @@ html,body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
  .login-panel .full{margin-top:10px}
  .login-panel .error{min-height:8px;margin:0}
 }
+
+/* 2026-12 UWP calendar and student mail */
+@media(min-width:901px){.cards{grid-template-columns:repeat(4,minmax(0,1fr))}.tile{padding:19px;min-height:160px}}
+.event-month-head{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.event-month-head h3{margin:0 0 12px}
+.month-controls{display:flex;gap:9px;align-items:center}
+.month-controls strong{font-size:13px;min-width:78px;text-align:center}
+.month-controls button{background:var(--mint);color:var(--ink);border:1px solid var(--line);border-radius:5px;width:33px;height:33px;font-size:21px}
+.month-controls button:disabled{opacity:.35;cursor:default}
+.event-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:17px 0 12px;min-width:0}
+.cal-weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:750;padding:6px 0}
+.cal-day{min-width:0;min-height:84px;padding:7px;border:1px solid var(--line);background:#fbfcfa;border-radius:5px;overflow:hidden}
+.cal-day.empty{border-color:transparent;background:transparent}
+.cal-day.has-event{background:#e6f2ee;border-color:#9bc9bf}
+.cal-day .day-number{display:block;font-weight:800;font-size:12px;line-height:1.2;margin-bottom:7px}
+.cal-event{display:block;min-width:0;max-width:100%;font-size:10px;line-height:1.35;overflow-wrap:anywhere;border-radius:3px;padding:3px 4px;margin-top:3px}
+.cal-event.fixed{background:#007C83;color:white}
+.cal-event.draft{background:#ede7da;color:#655342}
+.mail-item{border-top:1px solid var(--line)}
+.mail-item summary{cursor:pointer;list-style:none;display:flex;flex-direction:column;gap:5px;padding:16px 0}
+.mail-item summary::-webkit-details-marker{display:none}
+.mail-item summary:after{content:'메일 열기 +';color:var(--teal);font-size:11px;font-weight:750;align-self:flex-end}
+.mail-item[open] summary:after{content:'접기 −'}
+.mail-item strong{font-size:14px}
+.mail-sender{font-size:12px;color:var(--teal);font-weight:750}
+.mail-body{padding:10px 0 24px;font-size:13px;line-height:1.9;color:var(--ink);overflow-wrap:anywhere}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:550px){.cards{grid-template-columns:1fr}.event-module{padding:15px}.event-calendar{gap:2px}.cal-day{min-height:62px;padding:3px;border-radius:3px}.cal-day .day-number{font-size:11px;margin-bottom:4px}.cal-event{font-size:9px;padding:2px 2px;letter-spacing:-.03em}.month-controls strong{min-width:75px}.cal-weekday{font-size:10px}}
