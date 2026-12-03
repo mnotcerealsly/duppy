@@ -33,6 +33,45 @@
     /* Academic calendar: public overview of confirmed and proposed milestones */
     .calendar-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:30px}.cal-tags{display:flex;flex-wrap:wrap;gap:8px}.cal-tag{font-size:11px;color:#4D5B58;border:1px solid #CAD6D1;background:#fff;border-radius:99px;padding:6px 10px}.cal-tag strong{color:#006F76}.cal-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.cal-card{background:#fff;border:1px solid var(--hair);padding:30px 32px}.cal-card h3{font-family:Georgia,serif;font-weight:400;font-size:30px;margin:0 0 8px}.cal-card .sub{font-size:12px;color:var(--muted);margin-bottom:22px}.cal-row{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;padding:14px 0;border-top:1px solid var(--hair)}.cal-row time{font-size:12px;color:var(--primary);font-weight:800;font-variant-numeric:tabular-nums}.cal-row strong{font-size:13px;display:block}.cal-row small{font-size:11px;color:var(--muted);line-height:1.5;display:block;margin-top:4px}.cal-note{font-size:12px;color:var(--muted);line-height:1.85;margin:22px 0 0}.calendar-open{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid var(--primary);font-size:12px;font-weight:800;color:var(--primary);margin-top:20px}.calendar-open:hover{background:var(--tertiary)}
     @media(max-width:760px){.cal-grid{grid-template-columns:1fr}.cal-card{padding:24px}.cal-row{grid-template-columns:93px minmax(0,1fr)}}
+  
+    /* 2026-12 campus atlas: cartographic illustration and linked district navigation */
+    @media(min-width:1001px){.campus-panel{grid-template-columns:minmax(0,1.8fr) minmax(258px,.60fr)}}
+    .map-visual{min-width:0;background:#E8EEE7;isolation:isolate}
+    .map-visual svg{display:block;width:100%;height:auto;min-height:0;aspect-ratio:1000 / 660}
+    .map-annotation{left:auto;right:16px;bottom:14px;background:rgba(255,255,248,.94);box-shadow:0 4px 15px rgba(40,75,57,.08);border:1px solid #CBDAD0;color:#264F46;display:flex;align-items:center;gap:7px;z-index:2;border-radius:3px;letter-spacing:0;font-size:10px}
+    .atlas-led{display:inline-block;width:7px;height:7px;border-radius:50%;background:#007C83;box-shadow:0 0 0 3px #B6DAD3}
+    .atlas-building{pointer-events:none}
+    .atlas-landmark{font-size:11.4px;font-weight:800;fill:#254638;stroke:#F3F7EE;stroke-width:3.8px;paint-order:stroke;letter-spacing:.02em;pointer-events:none}
+    .atlas-street-names{font-size:10.5px;font-weight:800;letter-spacing:1.6px;fill:#597F76;pointer-events:none}
+    .atlas-focus{pointer-events:none;transition:opacity .25s ease}
+    .atlas-focus.is-active{opacity:1}
+    .atlas-hotspot{cursor:pointer;outline:none}
+    .atlas-hotspot .atlas-halo{fill:#F5FBF5;stroke:#007C83;stroke-width:1.7;opacity:.9;transition:fill .2s,stroke-width .2s}
+    .atlas-hotspot .atlas-bubble{fill:#006F72;stroke:#FFFFFF;stroke-width:2.6;transition:fill .2s,stroke .2s}
+    .atlas-hotspot .atlas-pin-number{font-size:13px;font-weight:900;fill:#FFFFFF;pointer-events:none}
+    .atlas-hotspot:is(:hover,:focus-visible,.is-active) .atlas-halo{fill:#D5F2E8;stroke-width:3}
+    .atlas-hotspot:is(:hover,:focus-visible,.is-active) .atlas-bubble{fill:#F5FCF7;stroke:#007C83}
+    .atlas-hotspot:is(:hover,:focus-visible,.is-active) .atlas-pin-number{fill:#006F72}
+    .district{transition:background .2s,border-left-color .2s;border-left:3px solid transparent}
+    .district.active{border-left-color:#007C83;background:#EAF5F0}
+    .district:hover{background:#EAF5F0}
+    .district:focus-visible{outline-offset:-4px}
+    .campus-foot{align-items:center}
+    @media(max-width:1000px){.campus-panel{grid-template-columns:1fr}.district-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.district{min-height:82px}.map-visual svg{min-height:0;height:auto}}
+    @media(max-width:700px){
+      .map-visual svg{min-height:0;height:auto;width:100%;aspect-ratio:1000 / 660}
+      .atlas-landmark,.atlas-street-names{display:none}
+      .atlas-mast{opacity:.9}
+      .map-annotation{font-size:9px;right:8px;bottom:7px;padding:5px 7px}
+      .district-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .district{padding:13px 11px;min-height:95px;gap:7px;align-items:flex-start}
+      .district-no{font-size:14px;flex:0 0 21px}
+      .district-name{font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+      .district-desc{font-size:10px;line-height:1.5}
+      .campus-foot{flex-wrap:wrap}
+    }
+    @media(max-width:360px){.district-list{grid-template-columns:1fr}.district{min-height:70px}}
+
   </style>
 </head>
 <body>
