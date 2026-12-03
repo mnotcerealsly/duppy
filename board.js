@@ -149,21 +149,117 @@ function showCommentPage(){
  el('load-more').hidden=rest<=0;
  el('load-more').textContent=rest>0?`댓글 더 보기 (${fmtNum(rest)}개 스레드 남음)`:'';
 }
-function openPost(id){
- const p=POSTS.find(x=>x.id===id);if(!p)return;
- prevFocus=document.activeElement;activePost=p;visible=18;
- el('detail').innerHTML=`<section class="detail-head"><div class="tag">${escapeHTML(p.cat)}</div><div class="detail-date">익명 · ${fmtDate(p.ts)} · 조회 ${fmtNum(p.views)}</div><h2 id="detail-title">${escapeHTML(p.title)}</h2><p>${escapeHTML(p.body)}</p>${voteBar(`post:${p.id}:p`,p,'post')}</section><div class="comment-header">댓글 <span>${fmtNum(countComments(p.comments))}</span>개 <small>답글 포함</small></div><div id="comments"></div><button id="load-more" class="pager" hidden></button>`;
- showCommentPage();el('overlay').hidden=false;document.body.style.overflow='hidden';el('dialog').scrollTop=0;el('close').focus();
+
+function showPostView(p){
+  activePost=p;
+  visible=18;
+  el('detail').innerHTML=`<section class="detail-head"><div class="tag">${escapeHTML(p.cat)}</div><div class="detail-date">익명 · ${fmtDate(p.ts)} · 조회 ${fmtNum(p.views)}</div><h2 id="detail-title">${escapeHTML(p.title)}</h2><p>${escapeHTML(p.body)}</p>${voteBar(`post:${p.id}:p`,p,'post')}</section><div class="comment-header">댓글 <span>${fmtNum(countComments(p.comments))}</span>개 <small>답글 포함</small></div><div id="comments"></div><button id="load-more" class="pager" hidden></button>`;
+  showCommentPage();
+  el('board-list-view').hidden=true;
+  el('detail-view').hidden=false;
+  document.title=p.title+' · 더피 익명게시판';
 }
-function closePost(){el('overlay').hidden=true;document.body.style.overflow='';activePost=null;if(prevFocus&&prevFocus.focus)prevFocus.focus();}
-el('categories').addEventListener('click',e=>{const btn=e.target.closest('button[data-cat]');if(!btn)return;filter=btn.dataset.cat;el('categories').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b===btn));renderFeed();});
-el('search').addEventListener('input',e=>{search=e.target.value.trim();renderFeed();});
-document.addEventListener('click',e=>{
- const vote=e.target.closest('button[data-vote]');if(vote){updateVote(vote.dataset.voteKey,Number(vote.dataset.vote));return;}
- const post=e.target.closest('[data-id]');if(post){openPost(Number(post.dataset.id));return;}
- const reveal=e.target.closest('button[data-reveal]');if(reveal){const group=reveal.nextElementSibling;if(group){group.hidden=false;reveal.remove();}return;}
- if(e.target.id==='load-more'){visible+=18;showCommentPage();return;}
- if(e.target.id==='close'||e.target.id==='overlay'){closePost();}
+function showListView(restoreScroll=null){
+  activePost=null;
+  el('detail-view').hidden=true;
+  el('board-list-view').hidden=false;
+  document.title='더피 익명게시판 · 비공식 학생 커뮤니티';
+  renderFeed();
+  if(Number.isFinite(restoreScroll)){
+    requestAnimationFrame(()=>window.scrollTo({top:Math.max(0,restoreScroll),behavior:'auto'}));
+  }
+}
+function openPost(id){
+  const post=POSTS.find(p=>p.id===id);
+  if(!post)return;
+  rememberListScroll();
+  history.pushState({kind:'post'},'',postURL(id));
+  showPostView(post);
+  window.scrollTo({top:0,behavior:'auto'});
+  el('close').focus({preventScroll:true});
+}
+function returnToList(){
+  if(!activePost)return;
+  if(history.state?.kind==='post'){history.back();return;}
+  history.replaceState({kind:'list',scrollY:0},'',listingURL());
+  showListView(0);
+}
+function applyRouteFromHistory(state){
+  const route=readRoute();
+  filter=route.cat;
+  search=route.search;
+  page=route.page;
+  syncListControls();
+  const post=route.postId?POSTS.find(p=>p.id===route.postId):null;
+  if(post){
+    showPostView(post);
+    window.scrollTo({top:0,behavior:'auto'});
+  }else{
+    showListView(Number.isFinite(state?.scrollY)?state.scrollY:0);
+  }
+}
+function goToPage(next){
+  if(activePost||!Number.isSafeInteger(next)||next<1||next===page)return;
+  rememberListScroll();
+  page=next;
+  history.pushState({kind:'list',scrollY:null},'',listingURL());
+  renderFeed();
+  requestAnimationFrame(scrollToFeed);
+}
+
+el('categories').addEventListener('click',e=>{
+  const btn=e.target.closest('button[data-cat]');
+  if(!btn||activePost||btn.dataset.cat===filter)return;
+  rememberListScroll();
+  filter=btn.dataset.cat;page=1;
+  history.pushState({kind:'list',scrollY:null},'',listingURL());
+  syncListControls();
+  renderFeed();
+  requestAnimationFrame(scrollToFeed);
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('overlay').hidden)closePost();});
-renderHot();renderFeed();
+el('search').addEventListener('input',e=>{
+  if(activePost)return;
+  search=e.target.value.trim();page=1;
+  history.replaceState({kind:'list',scrollY:window.scrollY},'',listingURL());
+  renderFeed();
+});
+document.addEventListener('click',e=>{
+  const vote=e.target.closest('button[data-vote]');
+  if(vote){updateVote(vote.dataset.voteKey,Number(vote.dataset.vote));return;}
+  const post=e.target.closest('[data-id]');
+  if(post){openPost(Number(post.dataset.id));return;}
+  const pageButton=e.target.closest('button[data-page]');
+  if(pageButton){goToPage(Number(pageButton.dataset.page));return;}
+  const reveal=e.target.closest('button[data-reveal]');
+  if(reveal){
+    const group=reveal.nextElementSibling;
+    if(group){group.hidden=false;reveal.remove();}
+    return;
+  }
+  if(e.target.id==='load-more'){visible+=18;showCommentPage();return;}
+  if(e.target.id==='close'){returnToList();}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&activePost)returnToList();
+});
+window.addEventListener('popstate',e=>applyRouteFromHistory(e.state));
+function initializeBoard(){
+  const route=readRoute();
+  filter=route.cat;search=route.search;page=route.page;
+  syncListControls();
+  renderHot();renderFeed();
+  const target=route.postId?POSTS.find(p=>p.id===route.postId):null;
+  if(target){
+    // A direct link still has a local list history entry: Back always opens this board, not DIVE.
+    const destination=window.location.pathname+window.location.search+window.location.hash;
+    history.replaceState({kind:'list',scrollY:0},'',listingURL());
+    history.pushState({kind:'post'},'',destination);
+    showPostView(target);
+    window.scrollTo({top:0,behavior:'auto'});
+  }else{
+    history.replaceState({kind:'list',scrollY:window.scrollY},'',listingURL());
+    showListView();
+  }
+}
+initializeBoard();
+
