@@ -190,12 +190,13 @@ Graduate School(대학원)은 위 단과대학을 가로질러 학사·연구행
 | Central Campus | 역사적 광장·중앙도서관·대학본부·학생회관·학술 건물 |
 | North & Northeast Academic | 인문·사회·예술·디자인·공연예술, 정원형 중정 |
 | East Academic | 공학·자연과학·정보·해양환경 분야 강의·연구시설 |
-| South & Southeast | 의학·보건 계열 시설, 수변 체육 구역 |
+| North Waterfront | 미식축구 경기장 Orcas Stadium, 마칭밴드 연습장 Thunder Hall, 수변 체육 시설 |
+| South & Southeast | 의학·보건 계열 시설, 남쪽·남동쪽 학술 건물군 |
 | North Residential | 일부 전통적 기숙사·학생 주거 구역, 북쪽 대학가 인접 |
 | West Residential | 현대적 기숙사·학생 생활시설 중심 |
 | University District | 민간 학생 상권, 카페·서점·식당·생활서비스 |
 
-**[추가 확정된 생활 동선]** 그래픽디자인 전공 스튜디오는 캠퍼스 **북동쪽**에 있다. Eta Pi Delta의 Eta Pi Delta House는 북쪽 Greek Row에 있으며 디자인 스튜디오와 비교적 가깝다. 테오의 Seabrook Hall은 서쪽 캠퍼스 기숙사다. 딕의 Juniper Hall은 북쪽 기숙사이고, **마칭밴드 전용 연습시설 Thunder Hall은 동쪽 Orcas Stadium(미식축구 경기장) 근처**에 있다. 기숙사와 연습장의 정확한 도보 거리·경로는 미정이다.
+**[추가 확정된 생활 동선]** 그래픽디자인 전공 스튜디오는 캠퍼스 **북동쪽**에 있다. Eta Pi Delta의 Eta Pi Delta House는 북쪽 Greek Row에 있으며 디자인 스튜디오와 비교적 가깝다. 테오의 Seabrook Hall은 서쪽 캠퍼스 기숙사다. 딕의 Juniper Hall은 북쪽 기숙사이고, **마칭밴드 전용 연습시설 Thunder Hall은 북쪽 수변의 Orcas Stadium(미식축구 경기장) 바로 근처**에 있다. 기숙사와 연습장의 정확한 도보 거리·경로는 미정이다.
 
 **[유의]** 이전에 만든 그림 지도는 참고용 개념도이며 건물 정확한 위치·실제 도보 시간·축척·시설 개수까지 확정한 지도가 아니다.
 
@@ -441,13 +442,18 @@ WPSU의 구체적인 역사·학교색·시설은 별도 `WPSU_school_guide.md` 
 ### 캠퍼스 안내도 시각 개편 · 2026.12.03
 
 - 학교 공식 홈페이지의 단순 6구역 도형 지도를 **7구역 대학 캠퍼스 지도 시안**으로 교체했다. 안내도에는 수변·도로·녹지·건물군 윤곽·대표 명칭을 표현하고, 각 구역 목록 및 지도 핀의 선택 상태가 서로 연동된다.
-- 구역: West Residential / North & Greek Row / Arts & Design / Central Campus / Science & Engineering / Health Sciences / Athletics & Waterfront.
+- 구역: West Residential / North & Greek Row / Arts & Design / Central Campus / Science & Engineering / Health Sciences / North Waterfront & Athletics.
 - 최신 확정 시설 이름(Seabrook Hall, Harbor Hall, Juniper Hall, Thunder Hall, Eta Pi Delta House, Alder Arts & Design Center, Whitcomb Library 등)을 참고해 표시했다. **명칭 확정**과 **지도상 정확한 좌표·실제 건물 형태·보행 동선 확정**은 서로 다르다.
 - 개념적 상대 배치는 서쪽 기숙사, 북쪽 기숙사·Greek Row, 북동쪽 디자인 수업 생활권, 중앙 역사 구역, 동쪽 공학 및 수변 스포츠 구역을 따른다. 실제 도보 거리·도로 명칭·건물 배치는 최종 캠퍼스 지도 확정 전까지 구성안으로 유지한다.
 
 
 ### 2026.12.03 Thunder Hall 위치 정정
 
-- **Thunder Hall=동쪽 체육시설 구역의 Orcas Stadium(미식축구 경기장) 근처 마칭밴드 연습장**으로 확정. 북쪽 기숙사 구역에 놓은 이전 캠퍼스 지도는 오류다.
+- **Thunder Hall=북쪽 수변 체육 구역의 Orcas Stadium(미식축구 경기장) 근처 마칭밴드 연습장**으로 확정. 기존 지도에서 경기장만 남동쪽 수변에 두었던 배치는 오류다.
 - Juniper Hall은 북쪽 기숙사라는 기존 설정 유지. **Juniper Hall이 Thunder Hall 바로 인근이라는 설명은 폐기**한다. 정확한 두 건물 간 거리나 도보 시간은 아직 정하지 않았다.
-- 공식 홈페이지 일러스트 안내도에서도 Thunder Hall을 경기장 근처로 옮기고, Athletics & Waterfront 구역에 넣었다.
+- 공식 홈페이지 일러스트 안내도는 **Orcas Stadium과 Thunder Hall을 북쪽 수변으로 함께 옮기고**, 그 자리에 있던 일반 건물군은 과거 남동쪽 체육시설 구역으로 교환 배치했다. 캠퍼스의 주요 지점과 정확한 도보 거리는 여전히 개념 배치이다.
+
+### 2026.12.03 수변 체육 구역 위치 최종 정정
+
+- 사용자 최종 위치 지시: **Thunder Hall은 북쪽 수변에 가까운 연습장**, **Orcas Stadium과 애슬레틱 건물군을 그 옆 북쪽으로 이동**하고, **기존 북쪽 수변의 비체육 시설 일부는 이전 애슬레틱 구역 쪽으로 맞바꾼다.**
+- 그래픽디자인 스튜디오는 기존대로 캠퍼스 북동쪽, Juniper Hall은 북쪽 기숙사다. 이 명칭·상대적 배치 외 상세 좌표·건물 디자인·이동 시간은 미확정이다.
