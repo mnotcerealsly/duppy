@@ -46,14 +46,86 @@ function updateVote(key, direction){
     document.querySelectorAll(`[data-post-likes="${id}"]`).forEach(n=>n.textContent=fmtNum(c.up));
   }
 }
-let filter='전체',search='',activePost=null,visible=18,prevFocus=null;
+
+const PAGE_SIZE=15;
+let filter='전체',search='',page=1,activePost=null,visible=18;
+const validCats=new Set([...el('categories').querySelectorAll('[data-cat]')].map(x=>x.dataset.cat));
+function readRoute(){
+  const url=new URL(window.location.href);
+  const cat=url.searchParams.get('cat')||'전체';
+  const rawPage=Number(url.searchParams.get('page')||1);
+  const rawPost=Number(url.searchParams.get('post'));
+  return {
+    cat:validCats.has(cat)?cat:'전체',
+    search:(url.searchParams.get('q')||'').trim(),
+    page:Number.isSafeInteger(rawPage)&&rawPage>0?rawPage:1,
+    postId:Number.isSafeInteger(rawPost)&&rawPost>0?rawPost:null
+  };
+}
+function listingURL(){
+  const url=new URL(window.location.href);
+  url.searchParams.delete('post');
+  if(filter==='전체')url.searchParams.delete('cat');else url.searchParams.set('cat',filter);
+  if(!search)url.searchParams.delete('q');else url.searchParams.set('q',search);
+  if(page===1)url.searchParams.delete('page');else url.searchParams.set('page',String(page));
+  return url.pathname+url.search+url.hash;
+}
+function postURL(id){
+  const url=new URL(listingURL(),window.location.origin);
+  url.searchParams.set('post',String(id));
+  return url.pathname+url.search+url.hash;
+}
+function syncListControls(){
+  el('categories').querySelectorAll('[data-cat]').forEach(btn=>{
+    const active=btn.dataset.cat===filter;
+    btn.classList.toggle('active',active);
+    btn.setAttribute('aria-pressed',String(active));
+  });
+  el('search').value=search;
+}
+function rememberListScroll(){
+  if(activePost)return;
+  history.replaceState({kind:'list',scrollY:window.scrollY},'',window.location.href);
+}
+function scrollToFeed(){
+  const top=Math.max(0,el('feed-status').getBoundingClientRect().top+window.scrollY-66);
+  window.scrollTo({top,behavior:'auto'});
+}
+
 function renderHot(){
  el('hot-list').innerHTML=hot.map((p,i)=>`<button class="hot-card" data-id="${p.id}"><span class="hot-rank">HOT ${i+1}</span><strong>${escapeHTML(p.title)}</strong><span class="hot-meta">${escapeHTML(p.cat)} · 추천 <span data-post-likes="${p.id}">${fmtNum(getCounts(`post:${p.id}:p`,p).up)}</span> · 댓글 ${fmtNum(countComments(p.comments))}</span></button>`).join('');
 }
+
+function renderPagination(totalPages){
+  const nav=el('feed-pagination');
+  if(totalPages<=1){nav.hidden=true;nav.innerHTML='';return;}
+  nav.hidden=false;
+  const button=(n,label,disabled,current=false)=>{
+    const attrs=' type="button" data-page="'+n+'" aria-label="'+escapeHTML(label)+'"'+
+      (disabled?' disabled':'')+(current?' aria-current="page"':'');
+    return '<button'+attrs+'>'+escapeHTML(label)+'</button>';
+  };
+  const numbers=[...new Set([1,totalPages,page-1,page,page+1])]
+    .filter(n=>n>=1&&n<=totalPages).sort((a,b)=>a-b);
+  let last=0;
+  let middle='';
+  for(const n of numbers){
+    if(last&&n>last+1)middle+='<span class="page-ellipsis" aria-hidden="true">…</span>';
+    middle+=button(n,String(n),false,n===page);
+    last=n;
+  }
+  nav.innerHTML=button(Math.max(1,page-1),'‹ 이전',page===1)+middle+
+    button(Math.min(totalPages,page+1),'다음 ›',page===totalPages)+
+    '<span class="page-counter">'+page+' / '+totalPages+'페이지 · 페이지당 '+PAGE_SIZE+'개</span>';
+}
 function renderFeed(){
- const list=sorted.filter(p=>(filter==='전체'||p.cat===filter)&&([p.title,p.body,p.cat].join(' ').toLowerCase().includes(search.toLowerCase())));
- el('feed-status').textContent=`최신 글 · ${list.length}개`;
+ const all=sorted.filter(p=>(filter==='전체'||p.cat===filter)&&([p.title,p.body,p.cat].join(' ').toLowerCase().includes(search.toLowerCase())));
+ const totalPages=Math.max(1,Math.ceil(all.length/PAGE_SIZE));
+ page=Math.min(page,totalPages);
+ const list=all.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ el('feed-status').textContent=`최신 글 · ${all.length}개 · ${page}/${totalPages}페이지`;
  el('posts').innerHTML=list.length?list.map(p=>`<article class="post"><button class="post-open" data-id="${p.id}"><div class="meta"><span class="tag">${escapeHTML(p.cat)}</span><span>익명</span><time>${fmtDate(p.ts)}</time></div><strong>${escapeHTML(p.title)}</strong><div class="excerpt">${escapeHTML(p.body)}</div></button><div class="post-bottom">${voteBar(`post:${p.id}:p`,p,'post')}<div class="post-stats"><span>댓글 ${fmtNum(countComments(p.comments))}</span><span>조회 ${fmtNum(p.views)}</span></div></div></article>`).join(''):'<div class="nothing">해당하는 게시글이 없어.</div>';
+ renderPagination(totalPages);
 }
 function renderComment(node,path,depth=0){
  const replies=node.replies||[];
